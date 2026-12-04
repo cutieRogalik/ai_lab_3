@@ -1,0 +1,98 @@
+import json
+import torch
+
+from pathlib import Path
+from model import GPTLanguageModel
+from dataset import BLOCK_SIZE
+
+
+# Устройство для вычислений
+device = "cuda" if torch.cuda.is_available() else "cpu"
+
+# Выбираем checkpoint
+CHECKPOINT_PATH = Path("checkpoints/epoch_10.pt")
+
+# Путь к словарю
+VOCAB_PATH = Path("data/vocab.json")
+
+# Начальный текст
+PROMPT = "ROMEO:"
+
+# Количество генерируемых символов
+MAX_NEW_TOKENS = 500
+
+
+# Загружаем словарь
+with open(VOCAB_PATH, "r", encoding="utf-8") as file:
+    char_to_id = json.load(file)
+
+# Создаём обратный словарь
+id_to_char = {
+    int(token_id): char
+    for char, token_id in char_to_id.items()
+}
+
+
+# Преобразуем текст в последовательность ID
+def encode(text):
+    return [
+        char_to_id.get(char, char_to_id["<UNK>"])
+        for char in text
+    ]
+
+
+# Преобразуем последовательность ID обратно в текст
+def decode(tokens):
+    return "".join(
+        id_to_char[token_id]
+        for token_id in tokens
+    )
+
+
+# Создаём модель
+model = GPTLanguageModel().to(device)
+
+# Загружаем checkpoint
+checkpoint = torch.load(
+    CHECKPOINT_PATH,
+    map_location=device
+)
+
+model.load_state_dict(checkpoint["model_state_dict"])
+
+# Переводим модель в режим оценки
+model.eval()
+
+
+# Кодируем начальный текст
+encoded_prompt = encode(PROMPT)
+
+# Создаём входной тензор
+context = torch.tensor(
+    [encoded_prompt],
+    dtype=torch.long,
+    device=device
+)
+
+torch.manual_seed(42)
+
+if torch.cuda.is_available():
+    torch.cuda.manual_seed_all(42)
+
+# Генерируем текст
+generated_tokens = model.generate(
+    context,
+    MAX_NEW_TOKENS
+)
+
+# Декодируем результат
+generated_text = decode(
+    generated_tokens[0].tolist()
+)
+
+
+print("Устройство:", device)
+print("Checkpoint:", CHECKPOINT_PATH)
+print("Эпоха обучения:", checkpoint["epoch"])
+print("\n--- Generated Text ---")
+print(generated_text)
