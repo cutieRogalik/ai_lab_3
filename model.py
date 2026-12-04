@@ -261,6 +261,56 @@ class GPTLanguageModel(nn.Module):
 
         return logits, loss
 
+
+    @torch.no_grad()
+    def generate_top_k(
+        self,
+        idx,
+        max_new_tokens,
+        top_k=10,
+        unk_token_id=65
+    ):
+        for _ in range(max_new_tokens):
+            # Оставляем последние BLOCK_SIZE токенов
+            idx_cond = idx[:, -BLOCK_SIZE:]
+
+            # Получаем logits
+            logits, loss = self(idx_cond)
+
+            # Берём последнюю позицию
+            logits = logits[:, -1, :]
+
+            # Исключаем <UNK>
+            logits[:, unk_token_id] = float("-inf")
+
+            # Находим k наибольших значений
+            top_k_values, _ = torch.topk(
+                logits,
+                k=top_k,
+                dim=-1
+            )
+
+            # Находим минимальный logit среди выбранных k
+            threshold = top_k_values[:, -1].unsqueeze(-1)
+
+            # Убираем все токены за пределами Top-k
+            logits[logits < threshold] = float("-inf")
+
+            # Преобразуем оставшиеся logits в вероятности
+            probabilities = torch.softmax(logits, dim=-1)
+
+            # Случайно выбираем следующий токен
+            next_token = torch.multinomial(
+                probabilities,
+                num_samples=1
+            )
+
+            # Добавляем его к последовательности
+            idx = torch.cat((idx, next_token), dim=1)
+
+        return idx
+
+
     
     @torch.no_grad()
     def generate_temperature(
