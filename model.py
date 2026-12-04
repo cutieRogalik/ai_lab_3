@@ -261,6 +261,34 @@ class GPTLanguageModel(nn.Module):
 
         return logits, loss
     
+    @torch.no_grad()
+    def generate_greedy(self, idx, max_new_tokens, unk_token_id=65):
+        for _ in range(max_new_tokens):
+            # Оставляем только последние BLOCK_SIZE токенов
+            idx_cond = idx[:, -BLOCK_SIZE:]
+
+            # Получаем logits модели
+            logits, loss = self(idx_cond)
+
+            # Берём предсказания только для последней позиции
+            logits = logits[:, -1, :]
+
+            # Запрещаем генерацию токена <UNK>
+            logits[:, unk_token_id] = float("-inf")
+
+            # Выбираем токен с максимальным logit
+            next_token = torch.argmax(
+                logits,
+                dim=-1,
+                keepdim=True
+            )
+
+            # Добавляем выбранный токен к последовательности
+            idx = torch.cat((idx, next_token), dim=1)
+
+        return idx
+
+    
     
     @torch.no_grad()
     def generate(self, idx, max_new_tokens):

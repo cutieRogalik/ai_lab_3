@@ -80,7 +80,7 @@ if torch.cuda.is_available():
     torch.cuda.manual_seed_all(42)
 
 # Генерируем текст
-generated_tokens = model.generate(
+generated_tokens = model.generate_greedy(
     context,
     MAX_NEW_TOKENS
 )
