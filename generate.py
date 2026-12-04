@@ -74,25 +74,45 @@ context = torch.tensor(
     device=device
 )
 
-# Генерируем текст с разными значениями k
-for k in [10, 20, 40]:
+# Генерируем текст с разными значениями p
+for p in [0.5, 0.8, 0.95]:
     torch.manual_seed(42)
 
     if torch.cuda.is_available():
         torch.cuda.manual_seed_all(42)
 
-    generated_tokens = model.generate_top_k(
+    generated_tokens = model.generate_top_p(
         context,
         MAX_NEW_TOKENS,
-        top_k=k
+        top_p=p
     )
 
     generated_text = decode(
         generated_tokens[0].tolist()
     )
 
-    print(f"\n--- Top-k = {k} ---")
+    print(f"\n--- Top-p = {p} ---")
     print(generated_text)
+
+# # Генерируем текст с разными значениями k
+# for k in [10, 20, 40]:
+#     torch.manual_seed(42)
+
+#     if torch.cuda.is_available():
+#         torch.cuda.manual_seed_all(42)
+
+#     generated_tokens = model.generate_top_k(
+#         context,
+#         MAX_NEW_TOKENS,
+#         top_k=k
+#     )
+
+#     generated_text = decode(
+#         generated_tokens[0].tolist()
+#     )
+
+#     print(f"\n--- Top-k = {k} ---")
+#     print(generated_text)
 
 # # Генерируем текст с разными температурами
 # for temperature in [0.5, 1.0, 1.5]:

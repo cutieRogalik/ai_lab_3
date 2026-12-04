@@ -263,6 +263,87 @@ class GPTLanguageModel(nn.Module):
 
 
     @torch.no_grad()
+    def generate_top_p(
+        self,
+        idx,
+        max_new_tokens,
+        top_p=0.9,
+        unk_token_id=65
+    ):
+        for _ in range(max_new_tokens):
+            # Оставляем последние BLOCK_SIZE токенов
+            idx_cond = idx[:, -BLOCK_SIZE:]
+
+            # Получаем logits
+            logits, loss = self(idx_cond)
+
+            # Берём последнюю позицию
+            logits = logits[:, -1, :]
+
+            # Исключаем <UNK>
+            logits[:, unk_token_id] = float("-inf")
+
+            # Сортируем logits по убыванию
+            sorted_logits, sorted_indices = torch.sort(
+                logits,
+                descending=True,
+                dim=-1
+            )
+
+            # Преобразуем отсортированные logits в вероятности
+            sorted_probs = torch.softmax(
+                sorted_logits,
+                dim=-1
+            )
+
+            # Вычисляем накопленные вероятности
+            cumulative_probs = torch.cumsum(
+                sorted_probs,
+                dim=-1
+            )
+
+            # Определяем токены, которые нужно удалить
+            sorted_indices_to_remove = cumulative_probs > top_p
+
+            # Сдвигаем маску на одну позицию вправо
+            sorted_indices_to_remove[..., 1:] = (
+                sorted_indices_to_remove[..., :-1].clone()
+            )
+
+            # Первый токен всегда оставляем
+            sorted_indices_to_remove[..., 0] = False
+
+            # Создаём маску в исходном порядке токенов
+            indices_to_remove = torch.zeros_like(
+                logits,
+                dtype=torch.bool
+            )
+
+            indices_to_remove.scatter_(
+                dim=-1,
+                index=sorted_indices,
+                src=sorted_indices_to_remove
+            )
+
+            # Удаляем токены за пределами Top-p
+            logits[indices_to_remove] = float("-inf")
+
+            # Получаем итоговое распределение
+            probabilities = torch.softmax(logits, dim=-1)
+
+            # Случайно выбираем следующий токен
+            next_token = torch.multinomial(
+                probabilities,
+                num_samples=1
+            )
+
+            # Добавляем токен к последовательности
+            idx = torch.cat((idx, next_token), dim=1)
+
+        return idx
+
+
+    @torch.no_grad()
     def generate_top_k(
         self,
         idx,
