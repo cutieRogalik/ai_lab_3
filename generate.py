@@ -74,25 +74,29 @@ context = torch.tensor(
     device=device
 )
 
-torch.manual_seed(42)
+# Генерируем текст с разными температурами
+for temperature in [0.5, 1.0, 1.5]:
+    torch.manual_seed(42)
 
-if torch.cuda.is_available():
-    torch.cuda.manual_seed_all(42)
+    if torch.cuda.is_available():
+        torch.cuda.manual_seed_all(42)
 
-# Генерируем текст
-generated_tokens = model.generate_greedy(
-    context,
-    MAX_NEW_TOKENS
-)
+    generated_tokens = model.generate_temperature(
+        context,
+        MAX_NEW_TOKENS,
+        temperature=temperature
+    )
 
-# Декодируем результат
-generated_text = decode(
-    generated_tokens[0].tolist()
-)
+    generated_text = decode(
+        generated_tokens[0].tolist()
+    )
+
+    print(f"\n--- Temperature = {temperature} ---")
+    print(generated_text)
 
 
-print("Устройство:", device)
-print("Checkpoint:", CHECKPOINT_PATH)
-print("Эпоха обучения:", checkpoint["epoch"])
-print("\n--- Generated Text ---")
-print(generated_text)
+# print("Устройство:", device)
+# print("Checkpoint:", CHECKPOINT_PATH)
+# print("Эпоха обучения:", checkpoint["epoch"])
+# print("\n--- Generated Text ---")
+# print(generated_text)

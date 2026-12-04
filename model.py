@@ -260,6 +260,46 @@ class GPTLanguageModel(nn.Module):
             )
 
         return logits, loss
+
+    
+    @torch.no_grad()
+    def generate_temperature(
+        self,
+        idx,
+        max_new_tokens,
+        temperature=1.0,
+        unk_token_id=65
+    ):
+        for _ in range(max_new_tokens):
+            # Оставляем последние BLOCK_SIZE токенов
+            idx_cond = idx[:, -BLOCK_SIZE:]
+
+            # Получаем logits
+            logits, loss = self(idx_cond)
+
+            # Берём последнюю позицию
+            logits = logits[:, -1, :]
+
+            # Исключаем <UNK>
+            logits[:, unk_token_id] = float("-inf")
+
+            # Изменяем распределение вероятностей
+            logits = logits / temperature
+
+            # Преобразуем logits в вероятности
+            probabilities = torch.softmax(logits, dim=-1)
+
+            # Случайно выбираем следующий токен
+            next_token = torch.multinomial(
+                probabilities,
+                num_samples=1
+            )
+
+            # Добавляем токен к последовательности
+            idx = torch.cat((idx, next_token), dim=1)
+
+        return idx
+
     
     @torch.no_grad()
     def generate_greedy(self, idx, max_new_tokens, unk_token_id=65):
