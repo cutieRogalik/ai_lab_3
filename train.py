@@ -16,7 +16,7 @@ from dataset import (
 
 
 # Устройство для вычислений
-device = "cuda" if torch.cuda.is_available() else "cpu"
+device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 # Количество эпох
 EPOCHS = 10
@@ -142,6 +142,14 @@ if __name__ == "__main__":
 
     save_history(history)
 
+    # Измерение использования VRAM
+    if device.type == "cuda":
+        torch.cuda.synchronize(device)
+
+        torch.cuda.reset_peak_memory_stats(device)
+
+        vram_before = torch.cuda.memory_allocated(device)
+
     # -----------------------------------------
     # TRAINING
     # -----------------------------------------
@@ -240,6 +248,26 @@ if __name__ == "__main__":
     # -----------------------------------------
     # TRAINING SUMMARY
     # -----------------------------------------
+
+    # -----------------------------------------
+    # VRAM MEASUREMENTS
+    # -----------------------------------------
+
+    if device.type == "cuda":
+        torch.cuda.synchronize(device)
+
+        peak_allocated = torch.cuda.max_memory_allocated(device)
+        peak_reserved = torch.cuda.max_memory_reserved(device)
+
+        training_memory = peak_allocated - vram_before
+
+        print("\n--- VRAM Measurements ---")
+        print(f"VRAM before training: {vram_before / 1024**3:.3f} GiB")
+        print(f"Peak allocated VRAM: {peak_allocated / 1024**3:.3f} GiB")
+        print(f"Peak reserved VRAM: {peak_reserved / 1024**3:.3f} GiB")
+        print(f"Additional training VRAM: {training_memory / 1024**3:.3f} GiB")
+    else:
+        print("\nVRAM measurements unavailable: CUDA is not being used.")
 
     if device == "cuda":
         torch.cuda.synchronize()
