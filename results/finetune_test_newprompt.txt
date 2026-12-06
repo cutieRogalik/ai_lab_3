@@ -1,0 +1,69 @@
+Устройство: cuda
+
+Загрузка исходной модели...
+Loading weights: 100%|███████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 76/76 [00:00<00:00, 61704.82it/s]
+
+Топ-10 следующих токенов:
+ID:   274 | Token: 'es'            | P: 0.2303
+ID:   318 | Token: ' is'           | P: 0.0549
+ID:    11 | Token: ','             | P: 0.0270
+ID:    13 | Token: '.'             | P: 0.0242
+ID:   290 | Token: ' and'          | P: 0.0191
+ID:   468 | Token: ' has'          | P: 0.0187
+ID:   326 | Token: ' that'         | P: 0.0160
+ID:   373 | Token: ' was'          | P: 0.0151
+ID:    68 | Token: 'e'             | P: 0.0148
+ID:    88 | Token: 'y'             | P: 0.0104
+Первые 30 ID: [274, 284, 307, 1043, 287, 262, 16479, 11, 290, 257, 1178, 1528, 706, 11, 262, 21831, 274, 2221, 284, 14740, 422, 262, 16479, 13, 770, 640, 11, 484, 2221, 284]
+Первые 30 токенов: ['es', 'Ġto', 'Ġbe', 'Ġfound', 'Ġin', 'Ġthe', 'Ġwoods', ',', 'Ġand', 'Ġa', 'Ġfew', 'Ġdays', 'Ġafter', ',', 'Ġthe', 'Ġfox', 'es', 'Ġbegin', 'Ġto', 'Ġemerge', 'Ġfrom', 'Ġthe', 'Ġwoods', '.', 'ĠThis', 'Ġtime', ',', 'Ġthey', 'Ġbegin', 'Ġto']
+Текст в repr: 'The quick brown foxes to be found in the woods, and a few days after, the foxes begin to emerge from the woods. This time, they begin to eat themselves. The foxes are not only hungry but also have a high appetite for food. There is a strong demand for these animals, and the foxes are not only hungry but also have a high appetite for food. The foxes are known to have a high appetite for food and are well known to have a high appetite for food.\n\n\nThe foxes are known to have a high appetite for food. They are known to have a high appetite for food. They are known to have a high appetite for food. They are known to have a high appetite for food. They are known to have a high appetite for food. They are known to have a high appetite for food. They have a high appetite for food.\nThe foxes are known to have a high appetite for food. They are known to have a high appetite for food. They have a high appetite for food. They have a high appetite for food.\nThe foxes are known to have a high appetite for food. They have a high appetite for food. They have a high appetite for food. They have a high appetite for food.\nThe foxes are known to have a high appetite for food. They have a high appetite for food. They have a high appetite for food. They have a high appetite for food. They have a high appetite'
+
+--- Original DistilGPT2 ---
+The quick brown foxes to be found in the woods, and a few days after, the foxes begin to emerge from the woods. This time, they begin to eat themselves. The foxes are not only hungry but also have a high appetite for food. There is a strong demand for these animals, and the foxes are not only hungry but also have a high appetite for food. The foxes are known to have a high appetite for food and are well known to have a high appetite for food.
+
+
+The foxes are known to have a high appetite for food. They are known to have a high appetite for food. They are known to have a high appetite for food. They are known to have a high appetite for food. They are known to have a high appetite for food. They are known to have a high appetite for food. They have a high appetite for food.
+The foxes are known to have a high appetite for food. They are known to have a high appetite for food. They have a high appetite for food. They have a high appetite for food.
+The foxes are known to have a high appetite for food. They have a high appetite for food. They have a high appetite for food. They have a high appetite for food.
+The foxes are known to have a high appetite for food. They have a high appetite for food. They have a high appetite for food. They have a high appetite for food. They have a high appetite
+
+Загрузка Fine-Tuned модели...
+Loading weights: 100%|█████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 76/76 [00:00<00:00, 281.96it/s]
+
+Топ-10 следующих токенов:
+ID:    11 | Token: ','             | P: 0.1336
+ID:   326 | Token: ' that'         | P: 0.1035
+ID:   318 | Token: ' is'           | P: 0.0433
+ID:   274 | Token: 'es'            | P: 0.0370
+ID:     0 | Token: '!'             | P: 0.0332
+ID:   198 | Token: '\n'            | P: 0.0271
+ID:   373 | Token: ' was'          | P: 0.0215
+ID:   286 | Token: ' of'           | P: 0.0205
+ID:   338 | Token: "'s"            | P: 0.0191
+ID:   290 | Token: ' and'          | P: 0.0186
+Первые 30 ID: [11, 262, 10296, 13791, 12, 24903, 5891, 11, 290, 262, 288, 4649, 26, 198, 1870, 339, 326, 288, 849, 804, 1549, 2402, 262, 661, 286, 428, 1499, 11, 198, 1870]
+Первые 30 токенов: [',', 'Ġthe', 'Ġgentle', 'Ġgrey', '-', 'faced', 'Ġfellow', ',', 'Ġand', 'Ġthe', 'Ġd', 'uke', ';', 'Ċ', 'And', 'Ġhe', 'Ġthat', 'Ġd', 'oth', 'Ġlook', "'d", 'Ġupon', 'Ġthe', 'Ġpeople', 'Ġof', 'Ġthis', 'Ġcountry', ',', 'Ċ', 'And']
+Текст в repr: "The quick brown fox, the gentle grey-faced fellow, and the duke;\nAnd he that doth look'd upon the people of this country,\nAnd for the people, whom he speaks not as a man,\nAs a man of the people; for he is no man of France,\nAs if he were not a man of France.\n\nFirst Citizen:\nSo, therefore, for the people,\nAnd for the people, who are the people, and they are the people.\n\nSecond Citizen:\nAnd, for the people, who are the people: therefore, for the people,\nAnd for the people, for the people, for the people, for the people,\nFor the people, for the people, for the people, for the people,\nFor the people, for the people, for the people, for the people, for the people,\nFor the people, for the people, for the people, for the people,\nFor the people, for the people, for the people, for the people,\nFor the people, for the people, for the people, for the people, for the people,\nFor the people, for the people, for the people, for the people,\nFor the people, for the people, for the people, for the people, for the people, for the people,\nFor the people, for the people, for the people, for the people, for the people, for the people"
+
+--- Fine-Tuned DistilGPT2 ---
+The quick brown fox, the gentle grey-faced fellow, and the duke;
+And he that doth look'd upon the people of this country,
+And for the people, whom he speaks not as a man,
+As a man of the people; for he is no man of France,
+As if he were not a man of France.
+
+First Citizen:
+So, therefore, for the people,
+And for the people, who are the people, and they are the people.
+
+Second Citizen:
+And, for the people, who are the people: therefore, for the people,
+And for the people, for the people, for the people, for the people,
+For the people, for the people, for the people, for the people,
+For the people, for the people, for the people, for the people, for the people,
+For the people, for the people, for the people, for the people,
+For the people, for the people, for the people, for the people,
+For the people, for the people, for the people, for the people, for the people,
+For the people, for the people, for the people, for the people,
+For the people, for the people, for the people, for the people, for the people, for the people,
+For the people, for the people, for the people, for the people, for the people, for the people

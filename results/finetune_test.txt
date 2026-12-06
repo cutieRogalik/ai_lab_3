@@ -1,0 +1,105 @@
+Устройство: cuda
+
+Загрузка исходной модели...
+Loading weights: 100%|█████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 76/76 [00:00<00:00, 506.96it/s]
+
+Топ-10 следующих токенов:
+ID:   198 | Token: '\n'            | P: 0.8983
+ID:   464 | Token: 'The'           | P: 0.0190
+ID:    40 | Token: 'I'             | P: 0.0178
+ID:     1 | Token: '"'             | P: 0.0047
+ID:  1212 | Token: 'This'          | P: 0.0037
+ID:  1135 | Token: 'We'            | P: 0.0035
+ID:    32 | Token: 'A'             | P: 0.0034
+ID:  1026 | Token: 'It'            | P: 0.0033
+ID:   447 | Token: '�'             | P: 0.0027
+ID:   818 | Token: 'In'            | P: 0.0024
+Первые 30 ID: [198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198]
+Первые 30 токенов: ['Ċ', 'Ċ', 'Ċ', 'Ċ', 'Ċ', 'Ċ', 'Ċ', 'Ċ', 'Ċ', 'Ċ', 'Ċ', 'Ċ', 'Ċ', 'Ċ', 'Ċ', 'Ċ', 'Ċ', 'Ċ', 'Ċ', 'Ċ', 'Ċ', 'Ċ', 'Ċ', 'Ċ', 'Ċ', 'Ċ', 'Ċ', 'Ċ', 'Ċ', 'Ċ']
+Текст в repr: 'ROMEO:\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n'
+
+--- Original DistilGPT2 ---
+ROMEO:
+
+
+
+
+
+
+
+
+Загрузка Fine-Tuned модели...
+Loading weights: 100%|█████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 76/76 [00:00<00:00, 320.36it/s]
+
+Топ-10 следующих токенов:
+ID:    40 | Token: 'I'             | P: 0.0775
+ID:    46 | Token: 'O'             | P: 0.0450
+ID:  2061 | Token: 'What'          | P: 0.0399
+ID:  1870 | Token: 'And'           | P: 0.0344
+ID:     6 | Token: "'"             | P: 0.0335
+ID:   464 | Token: 'The'           | P: 0.0314
+ID:  3666 | Token: 'My'            | P: 0.0260
+ID:  1537 | Token: 'But'           | P: 0.0225
+ID:  5195 | Token: 'Why'           | P: 0.0187
+ID: 16773 | Token: 'Come'          | P: 0.0183
+Первые 30 ID: [1537, 345, 2314, 10129, 340, 26, 1309, 340, 307, 1775, 13, 198, 198, 40569, 16868, 32, 25, 198, 2437, 783, 30, 198, 198, 9858, 1268, 40, 2937, 25, 198, 40]
+Первые 30 токенов: ['But', 'Ġyou', 'Ġcannot', 'Ġdeny', 'Ġit', ';', 'Ġlet', 'Ġit', 'Ġbe', 'Ġseen', '.', 'Ċ', 'Ċ', 'MAR', 'IAN', 'A', ':', 'Ċ', 'How', 'Ġnow', '?', 'Ċ', 'Ċ', 'COM', 'IN', 'I', 'US', ':', 'Ċ', 'I']
+Текст в repr: "ROMEO:\nBut you cannot deny it; let it be seen.\n\nMARIANA:\nHow now?\n\nCOMINIUS:\nI see you there, sir,\nAnd see you there, my lord.\n\nCOMINIUS:\nWho hath the most power in the world?\n\nMARIANA:\nThat's it.\n\nCOMINIUS:\nMy lord.\n\nMARIANA:\nI have heard your counsel, sir.\n\nCOMINIUS:\nI pray you.\n\nMARIANA:\nWhy, sir, your highness, sir,\nIn the hope of our good fortune.\n\nCOMINIUS:\nI pray you, sir.\n\nMARIANA:\nNay, sir, I pray you, sir.\n\nCOMINIUS:\nO, sir, no, sir, I pray you, sir.\n\nMARIANA:\nNo, sir, sir, no, sir.\n\nCOMINIUS:\nWhat news?\n\nMARIANA:\nWe have a great deal of news, sir, sir.\n\nCOMINIUS:\nWhat news?\n\nMARIANA:\nOur general general, sir, our general,\nOur general is in the news: our general is now at arm's length.\n\nCOMINIUS:\nThere is a general in the news: we have"
+
+--- Fine-Tuned DistilGPT2 ---
+ROMEO:
+But you cannot deny it; let it be seen.
+
+MARIANA:
+How now?
+
+COMINIUS:
+I see you there, sir,
+And see you there, my lord.
+
+COMINIUS:
+Who hath the most power in the world?
+
+MARIANA:
+That's it.
+
+COMINIUS:
+My lord.
+
+MARIANA:
+I have heard your counsel, sir.
+
+COMINIUS:
+I pray you.
+
+MARIANA:
+Why, sir, your highness, sir,
+In the hope of our good fortune.
+
+COMINIUS:
+I pray you, sir.
+
+MARIANA:
+Nay, sir, I pray you, sir.
+
+COMINIUS:
+O, sir, no, sir, I pray you, sir.
+
+MARIANA:
+No, sir, sir, no, sir.
+
+COMINIUS:
+What news?
+
+MARIANA:
+We have a great deal of news, sir, sir.
+
+COMINIUS:
+What news?
+
+MARIANA:
+Our general general, sir, our general,
+Our general is in the news: our general is now at arm's length.
+
+COMINIUS:
+There is a general in the news: we have
