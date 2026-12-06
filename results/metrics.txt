@@ -1,0 +1,189 @@
+
+--- Top-p = 0.5 ---
+ROMEO:
+The and he at shere at mare athars and mereas the the me an he war that theroures orere,
+The me t the anond me thathano mang mangous the thange we withe hat ang me mas
+Whatherousthe s t wisthan se t s wind thare senerene ang witharen thes me here that we arin and the
+Ano mer masthe sthe an thange anond at t thas wend as hase there t he hesenoreserenorino heng
+Therere the t t thas mare at s the ane anendo thes as wese the sthease s han mese sthe athas
+t athe serorerisere t ther harerin t wit ar 
+
+--- Distinct-n ---
+Distinct-1: 0.0400
+Distinct-2: 0.1303
+Distinct-3: 0.3293
+
+--- Top-p = 0.8 ---
+ROMEO:
+Fit and no atis, th ond ared tharnd he,
+Yo congou yot me onchis, ane wisers we st orean,
+The me t tho aneede wice fonde mang mofowhesthelllangs.
+Ser ar LARUKE:
+HE:
+Thar t f shaisthe iere, stharore cense winchort,
+Tors nt avest thorent hel me here timere lars o athof ind s he mishe, feriran thanesst tin beat lore we,
+To pe, mithere t he othenereearunghimy hinth stherinthed an te s mire ains t
+Thanes cendowe be as whe wise sthease be on myof sisthatessotintoreng, mar.
+
+An I IUCES:
+
+HOf at witine 
+
+--- Distinct-n ---
+Distinct-1: 0.0800
+Distinct-2: 0.3026
+Distinct-3: 0.6847
+
+--- Top-p = 0.95 ---
+ROMEO:
+Fit and nos thimn mo theared tharnd he,
+Yo ckn, uount me on wis.
+
+ROOMOMENMIEITIOD:
+Compt thelupet, o y inde eve d tlat mang yofowhys
+Selllangean t gurl hat ghe me machan fl haisu d; wincisthurore cense wince me,
+Touss theevend toreth hel me herng I he wours oles theron s heve she, feriran ndowessamy o be's lore we,
+Ta phierme mue t he ososof hearunghimy hinty sth;
+That, ban te s mir bouls blo paps cemavee bivof nd,
+Hise sthease be on my feristhatessostiloreng, mar. akel'sealanks, g d t wntine.
+
+--- Distinct-n ---
+Distinct-1: 0.0840
+Distinct-2: 0.4309
+Distinct-3: 0.7831
+
+--- Top-k = 10 ---
+ROMEO:
+The as hete thimn mo thut mo tharndo therte she
+Ofe thim inchishelachitsers we s, oreanltend muprthand
+Tisee wice fond be t towinothy
+Srothangsan t mur thathant me mallan fl haisthe iere,
+Thengore t sse wn th me, worss theeest t, methasele why,
+Lo s he wlars ount theron s hethisenon mavers thanesst t o beat tore we,
+Ta whise there t he osonour tarunghimy hinty stharinth, ban te s mire ains blo anes mend.
+Hess as IINGUK:
+Thy base be wn my feristhatessotrilorend, mar ais arsealanks, st at wnting.
+
+--- Distinct-n ---
+Distinct-1: 0.0740
+Distinct-2: 0.3146
+Distinct-3: 0.6928
+
+--- Top-k = 20 ---
+ROMEO:
+Fit and nobatis, th ond ared tharnd he,
+Yo ckn, anent me onchis.
+
+ROOMOMENMIEITIO:
+CO:
+I sthelupet, o y inde wice f lat mang yofowhys
+Shourd mean t gurl hat ghe me machan fl haisupe iere,
+Thengore cense winch me, wouss theevend torent;
+Alm; hy?
+
+Of aie wlars wint t mind s heve she, beriran ndowessamy o be's lore wend d ph,
+
+Hefoue t he ososour tarunghimy hinty stharinth, ban te s mir bouls t
+Thanes cemnf d bs as nd, yose sthease be on myoferisthatessostilorene, mer. ake I malanks, g dut wntine.
+
+--- Distinct-n ---
+Distinct-1: 0.0860
+Distinct-2: 0.4108
+Distinct-3: 0.8012
+
+--- Top-k = 40 ---
+ROMEO:
+Fit and nobatis, th ond ared tharnd he,
+Yo ckn, usent me o--wilis apiwisers we s, orgon,
+TAnt uprthand ainde evy d tlat mang yofoweps
+brothangsan tr url hat ghe me machan fl haisthe iere--sthurore cense wince me,
+Toass theevend toretha'slm; hy?
+
+Of aie wlars win!-
+
+Whon RDerve INO, ENVI O: ndowessamy o be's lore we, ba ph, mpefoue t,
+I ososour tarunghimy hinty stharinth, ban te s mir bouls t
+Tha'ws cemnf d bs as nd, yose harease Ve on myoferisthatessostilorule, mer. ake I ealanks,
+Y dut wntide.
+
+--- Distinct-n ---
+Distinct-1: 0.0880
+Distinct-2: 0.4489
+Distinct-3: 0.8273
+
+--- Temperature = 0.5 ---
+ROMEO:
+Fit that that the me theared the no therer con,
+Ane the to the thano wis be we suroreand sthe winth o an,
+Ke sit d that mang me the sthelinde s we thare hathang me me han the.
+
+
+NG the wind worore ce se wind witharo s the thend the thathe me here thathe lare winthof hin s he meseno thin th thanerean
+Go be t the the bed pe, mpe me he he osonoure arunghime he th sthere the ber te serin touns the pees cemnowe be as ane the
+Thereas me hon me foris mathas t athe for me hand an thes be sithathintine 
+
+--- Distinct-n ---
+Distinct-1: 0.0580
+Distinct-2: 0.2184
+Distinct-3: 0.4639
+
+--- Temperature = 1.0 ---
+ROMEO:
+Fit and nobatis, th ond ared tharnd he,
+Yo ckn, usent me o--wilis apiwisers we s, orgon,
+TAnt uprthand ainde evy d tlat mang yofoweps
+brothangsan tr url hat ghe me machan fl haisthe iere--sthurore cense wince me,
+Toass theevend toretha'slm; hy?
+
+Of aie wlars win!-
+
+Whon RDerve INO, ENVI O: ndowessamy o be's lore we, ba ph, mpefoue t,
+I ososour tarunghimy hinty stharinth, ban te s mir bouls t
+Tha'ws cemnf d bs as nd, yose DUMease VUCHA AR:
+DIRithatessotralorend, mar pake 'sealanks, g dut wntide.
+
+--- Distinct-n ---
+Distinct-1: 0.0960
+Distinct-2: 0.4770
+Distinct-3: 0.8434
+
+--- Temperature = 1.5 ---
+ROMEO:
+Fit asafnte Did, Te onduared tharnd he,
+Y:
+Tkn,
+Ooy thif o--And,
+LapiwisercawI burorg.
+
+PUANCKINEGIcody;, KITMO:
+NUS:
+VHeangENofow, st'shind!
+UCHuer url hat ght me m:
+Th; fHe.
+Bju d; win--s'wurorhicense wincr Ft, yoqus-
+IOe? wmitoreth;'llm; hy?
+
+
+
+INSThylarBRGLONG; m, is dervalshO, ENVI O: ndowe:
+Litioy t'sblore,,
+Lend ph, Rpefeme t, m, sosoureealunghimybr! ty Hock:
+ thtin;
+Bee surir bokns '
+ORu'wsa OLnf ethsvos YIN:
+Ksd DUMeasyTVULon AFoferily atessostil?
+VREIUDINCHWARBE KUCKIOWERYZABETZWESKVE
+
+--- Distinct-n ---
+Distinct-1: 0.1140
+Distinct-2: 0.6653
+Distinct-3: 0.9558
+
+--- Greedy Text ---
+ROMEO:
+And the the the the the the the the the the the the the the the the the the the theathe the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the
+
+--- Distinct-n ---
+Distinct-1: 0.0180
+Distinct-2: 0.0200
+Distinct-3: 0.0221

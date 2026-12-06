@@ -4,6 +4,7 @@ import torch
 from pathlib import Path
 from model import GPTLanguageModel
 from dataset import BLOCK_SIZE
+from metrics import evaluate_generation
 
 
 # Устройство для вычислений
@@ -90,49 +91,88 @@ for p in [0.5, 0.8, 0.95]:
     generated_text = decode(
         generated_tokens[0].tolist()
     )
+    
 
     print(f"\n--- Top-p = {p} ---")
     print(generated_text)
+    print("\n--- Distinct-n ---")
+    
+    metrics = evaluate_generation(generated_text, PROMPT)
+    
+    for name, value in metrics.items():
+        print(f"{name}: {value:.4f}")
 
-# # Генерируем текст с разными значениями k
-# for k in [10, 20, 40]:
-#     torch.manual_seed(42)
+# Генерируем текст с разными значениями k
+for k in [10, 20, 40]:
+    torch.manual_seed(42)
 
-#     if torch.cuda.is_available():
-#         torch.cuda.manual_seed_all(42)
+    if torch.cuda.is_available():
+        torch.cuda.manual_seed_all(42)
 
-#     generated_tokens = model.generate_top_k(
-#         context,
-#         MAX_NEW_TOKENS,
-#         top_k=k
-#     )
+    generated_tokens = model.generate_top_k(
+        context,
+        MAX_NEW_TOKENS,
+        top_k=k
+    )
 
-#     generated_text = decode(
-#         generated_tokens[0].tolist()
-#     )
+    generated_text = decode(
+        generated_tokens[0].tolist()
+    )
 
-#     print(f"\n--- Top-k = {k} ---")
-#     print(generated_text)
+    print(f"\n--- Top-k = {k} ---")
+    print(generated_text)
+    print("\n--- Distinct-n ---")
+    metrics = evaluate_generation(generated_text, PROMPT)
+    
+    for name, value in metrics.items():
+        print(f"{name}: {value:.4f}")
 
-# # Генерируем текст с разными температурами
-# for temperature in [0.5, 1.0, 1.5]:
-#     torch.manual_seed(42)
+# Генерируем текст с разными температурами
+for temperature in [0.5, 1.0, 1.5]:
+    torch.manual_seed(42)
 
-#     if torch.cuda.is_available():
-#         torch.cuda.manual_seed_all(42)
+    if torch.cuda.is_available():
+        torch.cuda.manual_seed_all(42)
 
-#     generated_tokens = model.generate_temperature(
-#         context,
-#         MAX_NEW_TOKENS,
-#         temperature=temperature
-#     )
+    generated_tokens = model.generate_temperature(
+        context,
+        MAX_NEW_TOKENS,
+        temperature=temperature
+    )
 
-#     generated_text = decode(
-#         generated_tokens[0].tolist()
-#     )
+    generated_text = decode(
+        generated_tokens[0].tolist()
+    )
 
-#     print(f"\n--- Temperature = {temperature} ---")
-#     print(generated_text)
+    print(f"\n--- Temperature = {temperature} ---")
+    print(generated_text)
+    print("\n--- Distinct-n ---")
+    metrics = evaluate_generation(generated_text, PROMPT)
+    
+    for name, value in metrics.items():
+        print(f"{name}: {value:.4f}")
+
+# Генерируем текст с помощью Greedy Decoding
+generated_tokens = model.generate_greedy(
+    context,
+    MAX_NEW_TOKENS
+)
+
+# Декодируем результат
+generated_text = decode(
+    generated_tokens[0].tolist()
+)
+
+print("\n--- Greedy Text ---")
+print(generated_text)
+
+print("\n--- Distinct-n ---")
+
+metrics = evaluate_generation(generated_text, PROMPT)
+
+for name, value in metrics.items():
+    print(f"{name}: {value:.4f}")
+
 
 
 # print("Устройство:", device)
